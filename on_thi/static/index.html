@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn Thi — Lặp lại ngắt quãng</title>
+<style>
+  :root{
+    --bg:#f7f5f0; --card:#fff; --ink:#2a2536; --muted:#7d7690;
+    --violet:#5b3fa8; --violet-soft:#efeafd; --line:#e8e4f0;
+    --ok:#1e7f4f; --bad:#c2452d; --warn:#b07818; --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:80px}
+  header{background:var(--violet);color:#fff;padding:18px 16px 14px}
+  header h1{font-size:20px}
+  header p{opacity:.85;font-size:13px;margin-top:2px}
+  main{max-width:640px;margin:0 auto;padding:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px}
+  h2{font-size:15px;margin-bottom:12px}
+  label{font-size:12.5px;color:var(--muted);display:block;margin-bottom:4px}
+  input,select,textarea,button{font:inherit}
+  input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fcfbff;color:var(--ink)}
+  input:focus,textarea:focus,select:focus{outline:2px solid var(--violet-soft);border-color:var(--violet)}
+  button{cursor:pointer;border:none;border-radius:10px;padding:11px 16px;font-weight:600}
+  .primary{background:var(--violet);color:#fff;width:100%}
+  .ghost{background:var(--violet-soft);color:var(--violet);font-size:13px;padding:8px 12px}
+  nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;max-width:640px;margin:0 auto;padding:8px 4px}
+  nav button{background:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;padding:6px 14px;border-radius:10px}
+  nav button.active{color:var(--violet);background:var(--violet-soft)}
+  nav .ico{font-size:19px}
+  .tab{display:none}.tab.active{display:block}
+  .deck{display:flex;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+  .deck:last-child{border-bottom:none}
+  .deck .nm{flex:1;font-weight:600;font-size:14.5px}
+  .deck .cnt{font-size:12.5px;color:var(--muted)}
+  .pill{background:var(--violet-soft);color:var(--violet);border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700}
+  .pill.none{background:#f0eef5;color:var(--muted)}
+  .empty{color:var(--muted);text-align:center;padding:26px 0;font-size:13.5px;line-height:1.6}
+  .flash{min-height:220px;display:flex;flex-direction:column}
+  .flash .meta{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;margin-bottom:10px}
+  .flash .front{font-size:21px;font-weight:700;line-height:1.45;padding:18px 2px}
+  .flash .back{font-size:16px;line-height:1.6;padding:14px 2px;border-top:1px dashed var(--line);color:var(--ink);white-space:pre-wrap}
+  .hidden{display:none}
+  .showbtn{margin-top:auto}
+  .grades{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin-top:14px}
+  .grades button{padding:12px 4px;font-size:13px;border-radius:12px;color:#fff}
+  .g-lai{background:var(--bad)}.g-kho{background:var(--warn)}.g-duoc{background:#3f6fce}.g-de{background:var(--ok)}
+  .grades small{display:block;font-weight:400;opacity:.85;font-size:10.5px;margin-top:2px}
+  .progline{height:6px;background:#ece9f4;border-radius:99px;overflow:hidden;margin-bottom:14px}
+  .progline>i{display:block;height:100%;background:var(--violet)}
+  .statgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .statgrid>div{background:#faf9fd;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+  .statgrid .v{font-size:20px;font-weight:800}
+  .statgrid .k{font-size:12px;color:var(--muted);margin-top:2px}
+  .fchart{display:flex;align-items:flex-end;gap:6px;height:120px;margin-top:10px}
+  .fchart .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;height:100%}
+  .fchart .b{width:100%;background:var(--violet);border-radius:5px 5px 0 0;min-height:2px;opacity:.85}
+  .fchart .lb{font-size:9.5px;color:var(--muted)}
+  .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:88px;background:#2a2536;color:#fff;padding:10px 18px;border-radius:99px;font-size:13.5px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:50}
+  .toast.show{opacity:1}
+  .cardrow{display:flex;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:13.5px;align-items:flex-start}
+  .cardrow .f{flex:1}.cardrow .f b{display:block}.cardrow .f span{color:var(--muted)}
+  .cardrow .x{background:#fdeae6;color:var(--bad);padding:5px 9px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🧠 Ôn Thi</h1>
+  <p>Lặp lại ngắt quãng SM-2 — học ít hơn, nhớ lâu hơn</p>
+</header>
+<main>
+
+  <!-- TAB: HỌC -->
+  <section id="tab-study" class="tab active">
+    <div class="card" id="deckPick">
+      <h2>Chọn bộ thẻ để ôn hôm nay</h2>
+      <div id="deckList"></div>
+    </div>
+
+    <div class="card hidden" id="studyBox">
+      <div class="progline"><i id="prog" style="width:0%"></i></div>
+      <div class="flash">
+        <div class="meta"><span id="f-deck"></span><span id="f-count"></span></div>
+        <div class="front" id="f-front"></div>
+        <div class="back hidden" id="f-back"></div>
+        <button class="primary showbtn" id="showBtn" onclick="showBack()">Hiện đáp án</button>
+        <div class="grades hidden" id="grades">
+          <button class="g-lai" onclick="grade('lai')">Quên<small>1 ngày</small></button>
+          <button class="g-kho" onclick="grade('kho')">Khó<small>+ chút</small></button>
+          <button class="g-duoc" onclick="grade('duoc')">Được<small>theo lịch</small></button>
+          <button class="g-de" onclick="grade('de')">Dễ<small>lâu hơn</small></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card hidden" id="doneBox">
+      <div class="empty" id="doneMsg"></div>
+      <button class="primary" onclick="location.reload()" style="margin-top:10px">Quay lại</button>
+    </div>
+  </section>
+
+  <!-- TAB: BỘ THẺ -->
+  <section id="tab-decks" class="tab">
+    <div class="card">
+      <h2>Tạo bộ thẻ mới</h2>
+      <div style="display:flex;gap:8px">
+        <input id="newDeck" placeholder="VD: Từ vựng tiếng Anh Unit 1">
+        <button class="ghost" style="white-space:nowrap" onclick="createDeck()">Tạo</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Nhập nhanh nhiều thẻ</h2>
+      <label>Mỗi dòng: câu hỏi | câu trả lời</label>
+      <textarea id="importText" rows="6" placeholder="derivative | đạo hàm
+integrity | sự chính trực
+circumference | chu vi"></textarea>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <input id="importDeck" placeholder="Tên bộ thẻ (mới hoặc có sẵn)">
+        <button class="ghost" style="white-space:nowrap" onclick="importCards()">Nhập</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Thẻ trong bộ</h2>
+      <select id="viewDeck" onchange="loadCards()"></select>
+      <div id="cardList" style="margin-top:10px"></div>
+    </div>
+  </section>
+
+  <!-- TAB: THỐNG KÊ -->
+  <section id="tab-stats" class="tab">
+    <div class="card">
+      <h2>Tổng quan</h2>
+      <div class="statgrid">
+        <div><div class="v" id="s-today">0</div><div class="k">lượt ôn hôm nay</div></div>
+        <div><div class="v" id="s-week">0</div><div class="k">7 ngày qua</div></div>
+        <div><div class="v" id="s-acc">0%</div><div class="k">tỉ lệ nhớ</div></div>
+        <div><div class="v" id="s-total">0</div><div class="k">tổng lượt ôn</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>14 ngày tới — số thẻ đến hạn</h2>
+      <div class="fchart" id="fchart"></div>
+    </div>
+    <div class="card">
+      <h2>Cách hoạt động (SM-2)</h2>
+      <p style="font-size:13.5px;line-height:1.7;color:var(--muted)">
+        trả lời <b>Quên</b> → ôn lại ngày mai · <b>Được</b> → khoảng cách × ease factor (bắt đầu 2.5, sàn 1.3).
+        Khoảng cách đầu: 1 ngày → 6 ngày → 15 ngày → … Thẻ khó tự giãn chậm lại, thẻ dễ giãn nhanh hơn.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<nav>
+  <button class="active" data-tab="study"><span class="ico">🎴</span>Học</button>
+  <button data-tab="decks"><span class="ico">🗂️</span>Bộ thẻ</button>
+  <button data-tab="stats"><span class="ico">📈</span>Thống kê</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => (s??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let queue = [], cur = null, deckId = null, answered = 0, total0 = 0;
+
+function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1800); }
+async function api(path, opts={}){
+  const r = await fetch('/api'+path, {headers:{'Content-Type':'application/json'},...opts});
+  if(!r.ok){ const e=await r.json().catch(()=>({detail:r.statusText})); throw new Error(e.detail||'Lỗi'); }
+  return r.json();
+}
+
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  $('#tab-'+b.dataset.tab).classList.add('active');
+  if(b.dataset.tab==='decks') loadDecksTab();
+  if(b.dataset.tab==='stats') loadStats();
+});
+
+// ---------- Học ----------
+async function loadDecks(){
+  const decks = await api('/decks');
+  $('#deckList').innerHTML = decks.length ? decks.map(d=>`
+    <div class="deck" onclick="startStudy(${d.id})">
+      <div class="nm">${esc(d.name)}<div class="cnt">${d.total} thẻ</div></div>
+      <span class="pill ${d.due_now?'':'none'}">${d.due_now ? d.due_now+' đến hạn' : 'đã xong'}</span>
+    </div>`).join('') : '<div class="empty">Chưa có bộ thẻ nào.<br>Sang tab <b>Bộ thẻ</b> để tạo và nhập thẻ nhanh.</div>';
+}
+
+async function startStudy(id){
+  deckId = id;
+  queue = await api(`/study?deck_id=${id}&limit=30`);
+  if(!queue.length){ toast('Bộ thẻ này chưa có thẻ đến hạn hôm nay 🎉'); return; }
+  total0 = queue.length; answered = 0;
+  $('#deckPick').classList.add('hidden');
+  $('#studyBox').classList.remove('hidden');
+  nextCard();
+}
+
+function nextCard(){
+  if(!queue.length){
+    $('#studyBox').classList.add('hidden');
+    $('#doneBox').classList.remove('hidden');
+    $('#doneMsg').innerHTML = `🎉 Xong <b>${answered}</b> thẻ!<br>Mai quay lại ôn tiếp theo lịch SM-2 nhé.`;
+    loadDecks(); return;
+  }
+  cur = queue[0];
+  $('#f-deck').textContent = cur.deck;
+  $('#f-count').textContent = `${answered+1} / ${total0}`;
+  $('#prog').style.width = Math.round(answered*100/total0) + '%';
+  $('#f-front').textContent = cur.front;
+  $('#f-back').textContent = cur.back;
+  $('#f-back').classList.add('hidden');
+  $('#grades').classList.add('hidden');
+  $('#showBtn').classList.remove('hidden');
+}
+
+function showBack(){
+  $('#f-back').classList.remove('hidden');
+  $('#grades').classList.remove('hidden');
+  $('#showBtn').classList.add('hidden');
+}
+
+async function grade(g){
+  const r = await api('/review',{method:'POST',body:JSON.stringify({card_id:cur.id, grade:g})});
+  toast(g==='lai' ? 'Ôn lại vào ngày mai' : `Lần tới sau ${r.interval} ngày`);
+  answered++;
+  if(g==='lai'){
+    // lặp lại cuối hàng đợi phiên học này
+    queue.push({...cur, due: r.next_due});
+  }
+  queue.shift();
+  nextCard();
+}
+
+// ---------- Bộ thẻ ----------
+async function loadDecksTab(){
+  const decks = await api('/decks');
+  const opt = decks.map(d=>`<option value="${d.id}">${esc(d.name)} (${d.total})</option>`).join('');
+  $('#viewDeck').innerHTML = opt || '<option value="">— chưa có bộ thẻ —</option>';
+  if(decks.length) loadCards();
+}
+
+async function createDeck(){
+  const name = $('#newDeck').value.trim();
+  if(!name) return toast('Nhập tên bộ thẻ');
+  try{
+    await api('/decks',{method:'POST',body:JSON.stringify({name})});
+    $('#newDeck').value=''; toast('Đã tạo ✓'); loadDecksTab();
+  }catch(e){ toast(e.message); }
+}
+
+async function importCards(){
+  const text = $('#importText').value, deck_name = $('#importDeck').value.trim();
+  if(!text.trim() || !deck_name) return toast('Cần tên bộ thẻ và nội dung');
+  try{
+    const r = await api('/import',{method:'POST',body:JSON.stringify({deck_name, text})});
+    toast(`Đã thêm ${r.added} thẻ, bỏ qua ${r.skipped}`);
+    $('#importText').value=''; loadDecksTab(); loadDecks();
+  }catch(e){ toast(e.message); }
+}
+
+async function loadCards(){
+  const id = $('#viewDeck').value;
+  if(!id) return;
+  const cards = await api(`/decks/${id}/cards`);
+  $('#cardList').innerHTML = cards.length ? cards.map(c=>`
+    <div class="cardrow">
+      <div class="f"><b>${esc(c.front)}</b><span>${esc(c.back)}</span></div>
+      <button class="x" onclick="delCard(${c.id})">Xoá</button>
+    </div>`).join('') : '<div class="empty">Bộ thẻ trống</div>';
+}
+
+async function delCard(id){
+  if(!confirm('Xoá thẻ này?')) return;
+  await api('/cards/'+id,{method:'DELETE'}); loadCards(); loadDecksTab();
+}
+
+// ---------- Thống kê ----------
+async function loadStats(){
+  const s = await api('/stats');
+  $('#s-today').textContent = s.today;
+  $('#s-week').textContent = s.week;
+  $('#s-acc').textContent = s.accuracy + '%';
+  $('#s-total').textContent = s.total;
+  const max = Math.max(1, ...s.forecast.map(f=>f[1]));
+  $('#fchart').innerHTML = s.forecast.map(([d,n])=>`
+    <div class="col" title="${d}: ${n} thẻ">
+      <div class="b" style="height:${Math.round(n/max*100)}%"></div>
+      <div class="lb">${d.slice(8)}/${d.slice(5,7)}</div>
+    </div>`).join('');
+}
+
+loadDecks().catch(e=>toast(e.message));
+</script>
+</body>
+</html>

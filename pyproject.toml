@@ -1,0 +1,6 @@
+[project]
+name = "on-thi"
+version = "1.0.0"
+description = "Ôn tập lặp lại ngắt quãng SM-2 (kiểu Anki) — FastAPI + SQLite, không AI"
+requires-python = ">=3.10"
+license = {text = "MIT"}
